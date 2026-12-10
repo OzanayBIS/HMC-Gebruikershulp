@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gebruikershulp</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #fff; font-family: sans-serif; }
+  .wrap { height: 100%; display: flex; align-items: center; justify-content: center; }
+  video { height: 100%; max-width: 100%; }
+  p { font-size: 28px; }
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap"><p>Video laden…</p></div>
+<script>
+  // Gebruik: hulpvideo.html?v=lokaal | in-call | draadloos  (MP4 staat in dezelfde map)
+  var allowed = { 'lokaal': 1, 'in-call': 1, 'draadloos': 1 };
+  var v = new URLSearchParams(location.search).get('v') || '';
+  var wrap = document.getElementById('wrap');
+  if (allowed[v]) {
+    var el = document.createElement('video');
+    el.src = v + '.mp4'; el.autoplay = true; el.muted = true; el.playsInline = true; el.controls = false;
+    el.onended = function () { wrap.innerHTML = '<p>Einde van de uitleg. Tik op Video stoppen.</p>'; };
+    el.onerror = function () { wrap.innerHTML = '<p>Video niet gevonden.</p>'; };
+    wrap.innerHTML = ''; wrap.appendChild(el);
+  } else {
+    wrap.innerHTML = '<p>Geen geldige video.</p>';
+  }
+</script>
+</body>
+</html>
