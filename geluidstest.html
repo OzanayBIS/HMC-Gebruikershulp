@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Geluidstest</title>
+<style>
+  body { margin: 0; height: 100vh; background: #0b1f3a; color: #fff; font-family: sans-serif; display: flex; align-items: center; justify-content: center; gap: 60px; }
+  video { height: 80vh; }
+  h1 { font-size: 64px; margin: 0 0 24px; max-width: 900px; }
+  pre { font-size: 26px; line-height: 1.5; white-space: pre-wrap; max-width: 900px; opacity: .8; }
+</style>
+</head>
+<body>
+<video id="v" src="in-call.mp4" playsinline></video>
+<div><h1 id="r">Testen…</h1><pre id="d"></pre></div>
+<script>
+  var v = document.getElementById('v'), r = document.getElementById('r'), d = document.getElementById('d');
+  var fout = 'geen';
+  function toon() {
+    d.textContent = 'speelt: ' + (!v.paused) + '\nmuted: ' + v.muted + '\nvolume: ' + v.volume +
+      '\ntijd: ' + v.currentTime.toFixed(1) + ' s\naudio gedecodeerd: ' + (v.webkitAudioDecodedByteCount || 0) + ' bytes' +
+      '\nfoutmelding: ' + fout + '\nbrowser: ' + navigator.userAgent;
+  }
+  v.muted = false; v.volume = 1;
+  v.play().then(function () {
+    r.textContent = 'A: de browser speelt MET geluid'; r.style.color = '#4ade80';
+  }, function (e) {
+    fout = e.name;
+    if (e.name === 'NotAllowedError') { r.textContent = 'B: de browser BLOKKEERT het geluid'; r.style.color = '#f87171'; }
+    else { r.textContent = 'C: andere fout (' + e.name + ')'; r.style.color = '#fbbf24'; }
+    v.muted = true; v.play().catch(function () {});
+  });
+  setInterval(toon, 500);
+</script>
+</body>
+</html>
